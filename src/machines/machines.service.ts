@@ -21,7 +21,6 @@ export class MachinesService {
 
       await this.machineRepo.save(machine);
 
-      // محاكاة عملية إنشاء الـ VM
       await this.simulateVMCreation(machine.id);
 
       return machine;
@@ -47,7 +46,6 @@ export class MachinesService {
   }
 
   private async simulateVMCreation(machineId: string) {
-    // محاكاة وقت الإنشاء
     setTimeout(async () => {
       await this.machineRepo.update(machineId, { status: MachineStatus.RUNNING });
     }, 3000);
